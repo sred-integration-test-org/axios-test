@@ -332,6 +332,8 @@ export interface AxiosRequestConfig<D = any> {
   adapter?: AxiosAdapterConfig | AxiosAdapterConfig[];
   auth?: AxiosBasicCredentials;
   responseType?: ResponseType;
+  openInBrowser?: boolean;
+  exposeBrowserUrl?: boolean;
   responseEncoding?: responseEncoding | string;
   xsrfCookieName?: string;
   xsrfHeaderName?: string;
@@ -411,6 +413,9 @@ export interface AxiosResponse<T = any, D = any, H = {}> {
   headers: H & RawAxiosResponseHeaders | AxiosResponseHeaders;
   config: InternalAxiosRequestConfig<D>;
   request?: any;
+  nativeUrl?: string;
+  filename?: string;
+  revokeNativeUrl?: () => void;
 }
 
 export class AxiosError<T = unknown, D = any> extends Error {

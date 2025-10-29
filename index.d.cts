@@ -400,6 +400,8 @@ declare namespace axios {
     adapter?: AxiosAdapterConfig | AxiosAdapterConfig[];
     auth?: AxiosBasicCredentials;
     responseType?: ResponseType;
+    openInBrowser?: boolean;
+    exposeBrowserUrl?: boolean;
     responseEncoding?: responseEncoding | string;
     xsrfCookieName?: string;
     xsrfHeaderName?: string;
@@ -478,6 +480,9 @@ declare namespace axios {
     headers: H & RawAxiosResponseHeaders | AxiosResponseHeaders;
     config: InternalAxiosRequestConfig<D>;
     request?: any;
+    nativeUrl?: string;
+    filename?: string;
+    revokeNativeUrl?: () => void;
   }
 
   type AxiosPromise<T = any> = Promise<AxiosResponse<T>>;
